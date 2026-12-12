@@ -32,6 +32,42 @@ npm run dev           # frontend on http://localhost:5173
 First run: sign up, complete onboarding, optionally load the demo workspace from
 **Settings → Demo workspace**.
 
+## Project structure
+
+```
+convex/                 Convex backend (JavaScript)
+  schema.js             All tables, relations and indexes
+  auth.js / http.js     Convex Auth + Microsoft OAuth/webhook HTTP routes
+  organizations.js      Multi-tenant workspaces, settings
+  memberships.js        Roles and members
+  invitations.js        Token-hashed employee invitations
+  suppliers.js          Supplier registry + verified bank details
+  supplierBankAccounts.js  AES-GCM encrypted bank accounts (actions)
+  bankChangeCases.js    Verification cases, two-reviewer confirmation
+  paymentRequests.js    Payment workflow, holds, approvals
+  securityAlerts.js     Alert center
+  emailProcessing.js    Email pipeline: extract -> AI -> detect -> case/alert/hold
+  aiMonitor.js          Groq AI analysis (advisory only)
+  microsoftGraph.js     OAuth, Graph calls, subscriptions, reconciliation
+  demo.js               Synthetic demo workspace
+  lib/                  Pure helpers: extraction, crypto, masking, authz, payments
+src/                    React + Vite frontend
+  pages/                Home, auth, onboarding, 9 dashboard pages
+  components/           Layout (sidebar/header), UI primitives
+```
+
+## Deploying
+
+The frontend is deployed on Vercel and the backend is hosted by Convex.
+
+- **Vercel:** Vite SPA. Set `VITE_CONVEX_URL` in the project's environment
+  variables (the only frontend env var); `vercel.json` rewrites all routes to
+  `index.html` for React Router.
+- **Convex:** `npx convex deploy` (production deployment) after configuring
+  backend env vars listed above.
+- The current Vercel deployment points at the development Convex deployment
+  (`shiny-skunk-330`) until a production deployment is created.
+
 ## Environment variables
 
 `.env.example` documents everything. Only `VITE_CONVEX_URL` is allowed in the
