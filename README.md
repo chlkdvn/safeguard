@@ -1,5 +1,8 @@
 # Safeguard
 
+**Live app:** https://safeguard-mu-henna.vercel.app
+**Repository:** https://github.com/chlkdvn/safeguard
+
 Business Email Security and Payment Fraud Prevention SaaS. It protects companies
 against supplier bank-account substitution fraud, Business Email Compromise
 (BEC) and fraudulent payment instructions.
