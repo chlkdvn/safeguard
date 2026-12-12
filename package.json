@@ -1,0 +1,33 @@
+{
+  "name": "safeguard-safewire",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:convex": "convex dev",
+    "dev:all": "concurrently \"npx convex dev\" \"npm run dev\"",
+    "build": "vite build",
+    "preview": "vite preview",
+    "convex:codegen": "convex codegen",
+    "convex:deploy": "convex deploy",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@convex-dev/auth": "^2.1.0",
+    "convex": "^1.51.2",
+    "lucide-react": "^1.91.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.2.0",
+    "convex-test": "^0.0.76",
+    "vite": "^7.0.0",
+    "vitest": "^5.1.2"
+  }
+}
